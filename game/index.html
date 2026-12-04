@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPARKCHAIN — chain words, chase the spark</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <header class="masthead">
+    <div class="logo">SPARK<span>CHAIN</span></div>
+    <div class="tagline">Chain words. Chase the spark.</div>
+    <div class="seed-label" id="seedLabel"></div>
+  </header>
+
+  <section class="screen" id="startScreen">
+    <h1>How to play</h1>
+    <div class="rules">
+      <div class="rule">
+        <div class="rule-num">1</div>
+        <p><strong>Chain it.</strong> Every word you play must <strong>start with the last letter</strong> of the word before it.</p>
+      </div>
+      <div class="rule">
+        <div class="rule-num">2</div>
+        <p><strong>Chase the spark.</strong> Your word must also <strong>contain the SPARK</strong>, a two-letter pair dealt by the game. Every 3 words, a new spark is dealt. Sparks are always solvable.</p>
+      </div>
+      <div class="rule">
+        <div class="rule-num">3</div>
+        <p><strong>Beat the clock.</strong> You have <strong>75 seconds</strong>. Longer words score more, clean streaks build a combo, and a 7+ letter word earns a bonus. Stuck? A hint costs 5 seconds.</p>
+      </div>
+    </div>
+    <div class="example" aria-label="Example chain">
+      <span class="ex-label">Example</span>
+      <span class="tile">P</span><span class="tile">L</span><span class="tile">A</span><span class="tile">N</span><span class="tile hot">E</span>
+      <span class="arrow">→ starts with E, contains spark</span>
+      <span class="spark-chip">AR</span>
+      <span class="tile">E</span><span class="tile spark-hit">A</span><span class="tile spark-hit">R</span><span class="tile">T</span><span class="tile hot">H</span>
+    </div>
+    <button class="primary" id="startButton">Start run · 75 seconds</button>
+    <p class="controls-note">Controls: type a word, press <kbd>Enter</kbd>. Buttons work with the mouse.</p>
+  </section>
+
+  <section class="screen hidden" id="playScreen">
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">Time</span><span class="hud-value" id="timeValue">75</span></div>
+      <div class="hud-box"><span class="hud-label">Score</span><span class="hud-value" id="scoreValue">0</span></div>
+      <div class="hud-box"><span class="hud-label">Combo</span><span class="hud-value" id="comboValue">×0</span></div>
+      <div class="hud-box spark-box"><span class="hud-label">Spark — word must contain</span><span class="hud-value spark-value" id="sparkValue">--</span></div>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+
+    <div class="chain-label">Your chain <span id="chainCount"></span></div>
+    <div class="chain" id="chainView"></div>
+
+    <div class="prompt-row">
+      <span class="next-letter">Next word starts with <strong id="nextLetter">?</strong></span>
+      <span class="message" id="messageView" role="status"></span>
+    </div>
+    <form class="entry-row" id="entryForm">
+      <input id="wordInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word…" aria-label="Type your word">
+      <button type="submit" class="primary">Play word</button>
+      <button type="button" id="hintButton">Hint −5s</button>
+      <button type="button" id="endButton">End run</button>
+    </form>
+    <p class="mini-rules">Start with the last letter · contain the spark · 3+ letters · no repeats. Wrong words break your combo and tell you why.</p>
+  </section>
+
+  <section class="screen hidden" id="endScreen">
+    <h1>Run over</h1>
+    <div class="rank-title" id="rankTitle">Spark Novice</div>
+    <div class="results">
+      <div class="result"><span class="hud-label">Final score</span><span class="result-value" id="finalScore">0</span></div>
+      <div class="result"><span class="hud-label">Words chained</span><span class="result-value" id="finalWords">0</span></div>
+      <div class="result"><span class="hud-label">Longest word</span><span class="result-value" id="finalLongest">—</span></div>
+      <div class="result"><span class="hud-label">Best combo</span><span class="result-value" id="finalCombo">×0</span></div>
+    </div>
+    <div class="chain-label">The chain you built</div>
+    <div class="chain" id="finalChain"></div>
+    <button class="primary" id="againButton">Play again</button>
+    <p class="controls-note">Same daily seed for everyone today — beat your own chain.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
