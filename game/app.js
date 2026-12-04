@@ -38,7 +38,8 @@ function tilesFor(word, spark) {
 function renderChain(el, history) {
   el.innerHTML = history.map((entry, i) => {
     const arrow = i === 0 ? "" : '<span class="chain-arrow">→</span>';
-    return `${arrow}<span class="chain-word">${tilesFor(entry.word, entry.spark)}</span>`;
+    const gain = entry.gain ? `<span class="gain-badge">+${entry.gain}</span>` : "";
+    return `${arrow}<span class="chain-word">${tilesFor(entry.word, entry.spark)}${gain}</span>`;
   }).join("");
 }
 
@@ -47,6 +48,10 @@ function render(messageKind) {
   $("scoreValue").textContent = state.score;
   $("comboValue").textContent = `×${state.combo}`;
   $("sparkValue").textContent = state.spark ? state.spark.toUpperCase() : "—";
+  const untilNext = 3 - state.sinceSpark;
+  $("sparkUntil").textContent = state.spark
+    ? `next spark in ${untilNext} word${untilNext === 1 ? "" : "s"}`
+    : "";
   $("nextLetter").textContent = requiredLetter(state).toUpperCase();
   $("chainCount").textContent = `· ${state.chain.length - 1} played`;
   const fill = $("timerFill");
@@ -60,7 +65,7 @@ function render(messageKind) {
 
 function showEnd() {
   const summary = runSummary(state);
-  $("rankTitle").textContent = summary.title;
+  $("rankTitle").textContent = `${summary.title} · ${summary.accuracy}% accuracy`;
   $("finalScore").textContent = summary.score;
   $("finalWords").textContent = summary.wordsPlayed;
   $("finalLongest").textContent = summary.longestWord || "—";
@@ -161,6 +166,15 @@ if (shot === "play") {
   showScreen("playScreen");
   render("good");
   $("wordInput").value = findHintWord(state) ?? "";
+} else if (shot === "feedback") {
+  state = createRun(seed);
+  scriptedPlays(4);
+  state.timeLeft = 41;
+  const wrong = requiredLetter(state) === "z" ? "apple" : "zebra";
+  playWord(state, wrong); // wrong start letter: shows the reason chip
+  showScreen("playScreen");
+  render("bad");
+  $("wordInput").value = wrong.toUpperCase();
 } else if (shot === "end") {
   state = createRun(seed);
   scriptedPlays(11);

@@ -10,6 +10,8 @@
 
 import { WORDS, isWord, wordsStartingWith } from "./dictionary.js";
 
+const COMMON_SET = new Set(WORDS.slice(0, 4000));
+
 export const RUN_SECONDS = 75;
 export const MIN_WORD_LENGTH = 3;
 export const SPARK_EVERY = 3;
@@ -93,8 +95,12 @@ export function ensurePlayable(state) {
 }
 
 export function findHintWord(state) {
-  const candidates = candidateWords(state).filter((w) => !state.spark || w.includes(state.spark));
-  if (candidates.length === 0) return null;
+  const all = candidateWords(state).filter((w) => !state.spark || w.includes(state.spark));
+  if (all.length === 0) return null;
+  // Prefer everyday words for hints so suggestions feel fair; fall back to
+  // the full dictionary only when no common word fits.
+  const common = all.filter((w) => COMMON_SET.has(w));
+  const candidates = common.length > 0 ? common : all;
   const sorted = [...candidates].sort((a, b) => a.length - b.length);
   return sorted[Math.floor(state.rng() * Math.min(6, sorted.length))];
 }
@@ -142,7 +148,7 @@ export function playWord(state, raw) {
     return verdict;
   }
   const gain = scoreFor(state, verdict.word);
-  state.history.push({ word: verdict.word, spark: state.spark });
+  state.history.push({ word: verdict.word, spark: state.spark, gain });
   state.chain.push(verdict.word);
   state.used.add(verdict.word);
   state.combo += 1;
@@ -193,12 +199,14 @@ export function rankTitle(state) {
 export function runSummary(state) {
   const played = state.chain.slice(1);
   const longest = played.reduce((best, w) => (w.length > best.length ? w : best), "");
+  const attempts = played.length + state.mistakes;
   return {
     score: state.score,
     wordsPlayed: played.length,
     longestWord: longest,
     bestCombo: state.bestCombo,
     mistakes: state.mistakes,
+    accuracy: attempts === 0 ? 100 : Math.round((played.length / attempts) * 100),
     title: rankTitle(state),
   };
 }

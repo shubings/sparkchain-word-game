@@ -174,6 +174,8 @@ kbd {
 .spark-box { background: var(--ink); border-color: var(--ink); }
 .spark-box .hud-label { color: #b9b2a0; }
 .spark-value { color: var(--amber); letter-spacing: 3px; }
+.spark-until { display: block; font-size: 0.72rem; color: #b9b2a0; margin-top: 2px; }
+.gain-badge { font-size: 0.72rem; font-weight: 800; color: #2e7d32; margin-left: 5px; }
 
 .timer-track {
   height: 10px;
