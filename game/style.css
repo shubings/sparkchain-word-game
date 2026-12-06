@@ -275,6 +275,13 @@ kbd {
 
 .timer-fill.low { background: var(--red); }
 
+.hud-value.low { color: var(--red); animation: timepulse 0.5s infinite alternate; }
+
+@keyframes timepulse {
+  from { opacity: 1; }
+  to { opacity: 0.45; }
+}
+
 .play-grid {
   display: grid;
   grid-template-columns: 1fr 240px;
@@ -547,3 +554,19 @@ kbd {
 .share-box button { background: var(--amber); border-color: var(--amber-deep); }
 
 #endScreen .primary { margin-top: 4px; }
+
+/* Compact end screen: the whole settlement — grade, stats, chain, share
+   box, and Play again — fits a 1280×800 viewport without scrolling. */
+#endScreen { padding: 14px 22px 16px; }
+#endScreen .grade-badge { flex-basis: 62px; height: 62px; font-size: 40px; }
+#endScreen .rank-title { font-size: 24px; }
+#endScreen .target-verdict { margin-bottom: 8px; }
+#endScreen .results { gap: 8px; margin-bottom: 10px; }
+#endScreen .result { padding: 6px 10px; }
+#endScreen .result-value { font-size: 19px; }
+#endScreen .end-grid { margin-bottom: 10px; }
+#endScreen #finalChain .tile { width: 23px; height: 26px; font-size: 12.5px; }
+#endScreen #finalChain { gap: 5px 9px; padding: 8px 10px; }
+#endScreen .final-mission-row { padding: 5px 9px; margin-bottom: 5px; }
+#endScreen .share-box { padding: 8px 11px; }
+#endScreen .share-text { font-size: 11.5px; margin-bottom: 6px; }

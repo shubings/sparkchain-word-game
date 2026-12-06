@@ -141,6 +141,7 @@ function render(messageKind) {
   const fill = $("timerFill");
   fill.style.width = `${Math.min(100, (state.timeLeft / RUN_SECONDS) * 100)}%`;
   fill.classList.toggle("low", state.timeLeft <= 10);
+  $("timeValue").classList.toggle("low", state.timeLeft <= 10 && state.phase === "playing");
 
   renderChain($("chainView"), state.history);
   renderMissions();
@@ -150,7 +151,7 @@ function render(messageKind) {
   msg.textContent = state.message;
   msg.className = `message ${messageKind ?? ""}`;
   $("breakdownView").textContent = state.lastBreakdown
-    ? formatBreakdown(state.lastBreakdown) : "";
+    ? `${lastEntry.word.toUpperCase()}: ${formatBreakdown(state.lastBreakdown)}` : "";
   $("eventsView").textContent = state.lastEvents.join(" · ");
 
   renderPreview();
@@ -175,7 +176,7 @@ function showEnd() {
   renderChain($("finalChain"), state.history, summary.bestWord);
   $("finalMissions").innerHTML = state.missions.map((m) => `
     <div class="final-mission-row ${m.done ? "done" : ""}">${m.done ? "✓" : "✗"} ${m.title} — ${m.detail}</div>`).join("");
-  const chainBlocks = state.chain.slice(1).map((w) => "▮".repeat(Math.min(w.length, 8))).join(" ");
+  const chainBlocks = state.chain.slice(1).map((w) => "■".repeat(Math.min(w.length, 8))).join(" ");
   $("shareText").textContent =
     `SPARKCHAIN ${seed} · ${summary.score} pts · Grade ${summary.grade}\n` +
     `Target ${summary.target} ${summary.targetBeaten ? "beaten ✓" : "missed"} · ${summary.wordsPlayed} words · best ${summary.bestWord.toUpperCase()}\n` +
@@ -340,9 +341,9 @@ function scriptedPlays(count, { stopAtChoice = false } = {}) {
 
 if (shot === "cover" || shot === "play") {
   state = createRun(seed);
-  scriptedPlays(5);
+  scriptedPlays(6);
   if (state.phase === "choosing") chooseSpark(state, 1);
-  state.timeLeft = 57;
+  state.timeLeft = 49;
   state.message = state.overdriveArmed
     ? "OVERDRIVE armed — this word scores double!"
     : "Nice chain — heat is building!";

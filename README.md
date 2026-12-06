@@ -19,7 +19,7 @@ To play it, serve the `game/` folder with any static server and open `index.html
 - `game/engine.js` — run state and rules: chain, spark dealing and choice, heat, hints, clock
 - `game/scoring.js` — point breakdowns and the ending-letter setup bonus
 - `game/missions.js` — mission chapters, daily target, end-of-run grade
-- `game/dictionary.js` — the 8,828-word dictionary that validates plays and deals solvable sparks
+- `game/dictionary.js` — the 8,899-word dictionary that validates plays and deals solvable sparks (everyday words and plurals included, so honest plays are not refused)
 - `game/app.js` — UI rendering, live preview, spark choice, screenshot states
 
 ---
